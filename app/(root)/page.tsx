@@ -1,5 +1,5 @@
 function Home() {
-  return <>Home</>;
+  return <>Prostore</>;
 }
 
 export default Home;
