@@ -24,7 +24,7 @@ function ProductCard({ product }: { product: any }) {
           <h2 className="text-medium text-sm">{product.name}</h2>
         </Link>
         <div className="flex-between gap-4">
-          <p>{product.rating} Stars</p>
+          <p>{product.rating.toString()} Stars</p>
           {product.stock > 0 ? (
             <ProductPrice value={product.price} className="font-bold" />
           ) : (
