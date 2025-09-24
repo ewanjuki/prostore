@@ -3,8 +3,9 @@ import Image from "next/image";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import ProductPrice from "./product-price";
+import { Product } from "@/types";
 
-function ProductCard({ product }: { product: any }) {
+function ProductCard({ product }: { product: Product }) {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader className="p-0 items-center">
@@ -26,7 +27,7 @@ function ProductCard({ product }: { product: any }) {
         <div className="flex-between gap-4">
           <p>{product.rating.toString()} Stars</p>
           {product.stock > 0 ? (
-            <ProductPrice value={product.price} className="font-bold" />
+            <ProductPrice value={+product.price} className="font-bold" />
           ) : (
             <p className="text-destructive">Out of Stock</p>
           )}
