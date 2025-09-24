@@ -3,7 +3,6 @@
 import { prisma } from "@/db/prisma";
 // import { convertToPlainObject } from "../utils";
 import { LATEST_PRODUCTS_LIMIT } from "../constants";
-import { Product } from "@/types";
 
 // Get latest products
 export async function getLatestProducts() {
@@ -15,4 +14,7 @@ export async function getLatestProducts() {
   return data;
 }
 
-
+// Get single product by its slug
+export async function getProductBySlug(slug: string) {
+  return prisma.product.findFirst({ where: { slug: slug } });
+}
